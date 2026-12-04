@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Framed picture, not a photograph -->
+  <circle cx="32" cy="32" r="30" fill="#ff2d95"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#ffb703" stroke-width="3"/>
+  <rect x="14" y="17" width="36" height="30" rx="4" fill="#fdfdfa"/>
+  <circle cx="43" cy="25" r="3.2" fill="#ffd166"/>
+  <path d="M18 43 L28 33 L34 39 L42 30 L46 35 L46 43 Z" fill="#c96f3a"/>
+  <path d="M18 43 L28 33 L34 39 L42 30 L46 35 L46 43 Z" fill="#f0a860" opacity="0.55"/>
+</svg>

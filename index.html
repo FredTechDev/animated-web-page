@@ -7,13 +7,13 @@
     <meta name="description" content="The archive Fred &amp; Brilliant keep: photographs, recordings, sealed letters, and the days already planned out loud.">
     <title>Our Memory Archive</title>
 
-    <!-- Site icon: the three of us on the rooftop at golden hour, cut as a gold-ringed medallion -->
-    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <!-- Site icon: a framed picture, not a photograph -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <meta property="og:image" content="assets/memories/rooftop-golden-family.jpg">
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
     <meta property="og:title" content="Our Memory Archive">
     <meta property="og:description" content="Photographs, recordings, sealed letters, and the days already planned out loud.">
     
@@ -1369,6 +1369,14 @@
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
             margin-bottom: 14px;
             background: #171333;
+        }
+
+        .cast-avatar--icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 209, 102, 0.62);
+            font-size: 2.4rem;
         }
 
         .cast-name {
@@ -3821,7 +3829,7 @@
 
         @media (min-width: 860px) {
             .archive-hero {
-                grid-template-columns: 1.05fr 0.95fr;
+                grid-template-columns: 1fr;
                 text-align: left;
                 padding: 46px 40px;
                 gap: 34px;
@@ -4001,7 +4009,7 @@
     <!-- Entry Overlay: one tap satisfies the browser autoplay gesture requirement -->
     <div class="entry-overlay" id="entryOverlay" onclick="enterSite()">
         <div class="entry-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="entry-heart"><img src="assets/memories/us-square.jpg" alt="The three of us, as we are picturing it"></div>
+        <div class="entry-heart" aria-hidden="true">❤️</div>
         <div>
             <p class="entry-kicker">Since 4 September 2024</p>
             <h1 class="entry-title">Fred &amp; Brilliant</h1>
@@ -4142,8 +4150,6 @@
                     <b class="hud-readout"><span class="rec">●</span> <span data-hud-text></span></b>
                 </span>
                 <div class="polaroid-tape"></div>
-                <img src="assets/memories/better-together-at-home-thumb.jpg" width="581" height="620"
-                     alt="The future as pictured: the three of us on the sofa, with a Better Together sign on the shelf behind us">
                 <figcaption class="polaroid-cap">The sign on the shelf already knew</figcaption>
                 <div class="polaroid-stamp">Home · filed ahead</div>
             </figure>
@@ -4187,7 +4193,7 @@
             </div>
             <div class="cast-grid">
                 <article class="cast-card">
-                    <img class="cast-avatar" src="assets/memories/avatar-brill.jpg" width="520" height="520" alt="Brilliant">
+                    <span class="cast-avatar cast-avatar--icon" aria-hidden="true"><i class="fas fa-user"></i></span>
                     <h3 class="cast-name">Brilliant</h3>
                     <p class="cast-role">Kind heart · Bright mind · Beautiful soul</p>
                     <ul class="cast-lines">
@@ -4197,7 +4203,7 @@
                     </ul>
                 </article>
                 <article class="cast-card">
-                    <img class="cast-avatar" src="assets/memories/avatar-fred.jpg" width="520" height="520" alt="Fred">
+                    <span class="cast-avatar cast-avatar--icon" aria-hidden="true"><i class="fas fa-user"></i></span>
                     <h3 class="cast-name">Fred</h3>
                     <p class="cast-role">The Tech Magician</p>
                     <ul class="cast-lines">
@@ -4208,7 +4214,7 @@
                 </article>
                 <article class="cast-card cast-card--someday">
                     <span class="cast-flag">queued · not yet here</span>
-                    <img class="cast-avatar" src="assets/memories/avatar-prince.jpg" width="520" height="520" alt="The little prince we are picturing">
+                    <span class="cast-avatar cast-avatar--icon" aria-hidden="true"><i class="fas fa-crown"></i></span>
                     <h3 class="cast-name">Little Prince</h3>
                     <p class="cast-role">The reason for the whole archive</p>
                     <ul class="cast-lines">
@@ -4233,8 +4239,6 @@
             <figure class="collage-spread">
                 <span class="collage-tape collage-tape-left"></span>
                 <span class="collage-tape collage-tape-right"></span>
-                <img src="assets/memories/five-takes.jpg" width="720" height="720" loading="lazy" decoding="async"
-                     alt="Five fanned prints of Brilliant on the campus lawn, smiling">
                 <figcaption>
                     <span class="collage-note">Five takes of the same smile. I couldn't pick one, so the archive got all of them.</span>
                     <span class="collage-stamp">Same roll · nothing deleted</span>
@@ -4251,7 +4255,7 @@
             </div>
 
             <div class="photo-wall" id="photoWall"></div>
-            <p class="wall-empty" id="wallEmpty" hidden>Nothing filed under that one yet.</p>
+            <p class="wall-empty" id="wallEmpty" hidden>Nothing filed yet. Pin a print to start the repository.</p>
         </section>
 
         <section class="section-wrapper">
@@ -4298,8 +4302,6 @@
 
                 <div class="inline-polaroid">
                     <div class="polaroid-tape"></div>
-                    <img src="assets/memories/brill-portrait.jpg" width="560" height="700" loading="lazy"
-                         alt="Brilliant, close up, at the café table">
                     <div class="polaroid-cap">Brilliant, unedited 🎈</div>
                 </div>
             </div>
@@ -4316,15 +4318,12 @@
             </div>
             <div class="frame-gallery">
                 <figure class="art-frame">
-                    <img src="assets/memories/campus-better-dreams-thumb.jpg" width="620" height="620" loading="lazy" alt="A framed poster: better code, bigger dreams">
                     <figcaption class="art-plaque">Better code · Bigger dreams</figcaption>
                 </figure>
                 <figure class="art-frame">
-                    <img src="assets/memories/one-bright-future-thumb.jpg" width="620" height="620" loading="lazy" alt="Three portraits, one bright future">
                     <figcaption class="art-plaque">Three portraits · One bright future</figcaption>
                 </figure>
                 <figure class="art-frame">
-                    <img src="assets/memories/tech-magician-poster-thumb.jpg" width="413" height="620" loading="lazy" alt="The Tech Magician poster portrait">
                     <figcaption class="art-plaque">Developer · Builder · Dreamer</figcaption>
                 </figure>
             </div>
@@ -6357,26 +6356,11 @@
         /* ==========================================================================
            12. THE ARCHIVE — memories wall, timeline, ledger, deck, bucket, capsule
            ========================================================================== */
-        const DIR = 'assets/memories/';
-
-        // `dream` marks a print that is filed ahead of the moment — the future,
-        // framed early rather than a photograph that already happened.
-        const MEMORIES = [
-            { slug: 'better-together-at-home', w: 581, h: 620, tags: ['us', 'home'], dream: true,
-              cap: 'The sign on the shelf already knew', stamp: 'At home · no occasion yet' },
-            { slug: 'cafe-selfie', w: 538, h: 620, tags: ['us', 'home', 'golden'], dream: true,
-              cap: 'One headphone, three heads, no plan', stamp: 'Café table · golden hour' },
-            { slug: 'rooftop-golden-family', w: 413, h: 620, tags: ['us', 'golden'], dream: true,
-              cap: 'The lineup I keep composing, backlit by the city', stamp: 'Rooftop · sunset' },
-            { slug: 'courtyard-three-of-us', w: 413, h: 620, tags: ['us', 'golden'], dream: true,
-              cap: 'Close enough that the camera will have to squeeze', stamp: 'Courtyard · an ordinary day' },
-            { slug: 'one-bright-future', w: 620, h: 620, tags: ['us', 'future'], dream: true,
-              cap: 'Three portraits, one bright future', stamp: 'Filed ahead of the event' },
-            { slug: 'rooftop-sunset-black', w: 620, h: 620, tags: ['becoming', 'golden'],
-              cap: 'Quietly counting the ways to get there faster', stamp: 'Rooftop · dusk' },
-            { slug: 'building-bigger-dreams', w: 620, h: 620, tags: ['becoming', 'future'],
-              cap: 'Discipline creates freedom', stamp: 'Poster · the habit' }
-        ];
+        // The repository starts empty on purpose. Nothing ships with the page;
+        // every print on the wall is a memory you added, and `pinned` marks it
+        // as removable. Pinned prints are pushed in from IndexedDB on load.
+        // (`dream`, if ever set, marks a print filed ahead of the moment.)
+        const MEMORIES = [];
 
         const TAG_LABELS = { us: 'us three', home: 'at home', golden: 'golden hour',
                              becoming: 'becoming', future: 'pictured' };
@@ -6428,7 +6412,11 @@
                     <span class="polaroid-stamp">${esc(m.stamp)}</span>
                 </button>`).join('');
 
-            document.getElementById('wallEmpty').hidden = wallOrder.length > 0;
+            const empty = document.getElementById('wallEmpty');
+            empty.hidden = wallOrder.length > 0;
+            empty.textContent = MEMORIES.length === 0
+                ? 'Nothing filed yet. Pin a print to start the repository.'
+                : 'Nothing filed under that one yet.';
             armReveals(wall);
         }
 
@@ -6476,8 +6464,8 @@
             ));
         }
 
-        function thumbSrc(m) { return m.thumb || `${DIR}${m.slug}-thumb.jpg`; }
-        function fullSrc(m) { return m.full || `${DIR}${m.slug}.jpg`; }
+        function thumbSrc(m) { return m.thumb || m.full; }
+        function fullSrc(m) { return m.full || m.thumb; }
 
         function openPinDB() {
             if (pinDB) return Promise.resolve(pinDB);
