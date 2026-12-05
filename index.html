@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="theme-color" content="#0f0c29">
-    <meta name="description" content="The archive Fred &amp; Brilliant keep: photographs, recordings, sealed letters, and the days already planned out loud.">
+    <meta name="description" content="An archive of photographs, recordings, sealed letters, and the days already planned out loud.">
     <title>Our Memory Archive</title>
 
     <!-- Site icon -->
@@ -17,6 +17,10 @@
     <link rel="icon" href="assets/favicon.ico" sizes="any">
     <meta property="og:title" content="Our Memory Archive">
     <meta property="og:description" content="Photographs, recordings, sealed letters, and the days already planned out loud.">
+    <meta property="og:image" content="assets/love.png">
+    <meta property="og:image:width" content="1402">
+    <meta property="og:image:height" content="1122">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- External Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -180,6 +184,16 @@
         .brand-pill i {
             color: var(--primary-pink);
             animation: pulseBeat 1.5s infinite;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 209, 102, 0.72);
+            box-shadow: 0 0 12px rgba(255, 45, 149, 0.45);
+            flex: 0 0 auto;
         }
 
         .nav-links {
@@ -444,9 +458,32 @@
             pointer-events: none;
         }
 
+        /* The photograph becomes the light behind the doorway */
+        .entry-bg {
+            position: absolute;
+            inset: -10%;
+            z-index: 0;
+            background: url('assets/love.webp') center 40% / cover no-repeat;
+            filter: blur(20px) saturate(1.3) brightness(0.52);
+            opacity: 0.6;
+            transform: scale(1.06);
+            animation: entryBreath 18s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes entryBreath {
+            from { transform: scale(1.04) translate3d(-1%, 0, 0); opacity: 0.5; }
+            to   { transform: scale(1.12) translate3d(1%, -1%, 0); opacity: 0.66; }
+        }
+
+        .entry-overlay > :not(.entry-bg):not(.entry-frame) {
+            position: relative;
+            z-index: 2;
+        }
+
         .entry-heart {
-            width: 92px;
-            height: 92px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -454,7 +491,9 @@
             font-size: 2.2rem;
             color: #fff;
             background: linear-gradient(45deg, var(--primary-pink), var(--gold));
+            border: 2px solid rgba(255, 255, 255, 0.5);
             box-shadow: 0 0 0 rgba(255, 45, 149, 0.5);
+            overflow: hidden;
             animation: entryPulse 1.8s ease-in-out infinite;
         }
 
@@ -480,10 +519,15 @@
         }
 
         .entry-title {
-            font-size: clamp(1.9rem, 6vw, 3.1rem);
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 6.5vw, 3.4rem);
             font-weight: 700;
-            color: #fff;
             line-height: 1.15;
+            background: linear-gradient(45deg, #ffd166, #ff6bcb 48%, #4cc9f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2px;
         }
 
         .entry-sub {
@@ -1245,14 +1289,14 @@
         .archive-hero {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 26px;
+            gap: 34px;
             align-items: center;
             text-align: center;
-            padding: 34px 18px;
+            padding: 42px 20px 36px;
             margin-bottom: 30px;
-            background: linear-gradient(150deg, rgba(240, 168, 96, 0.12), rgba(157, 78, 221, 0.1), rgba(67, 97, 238, 0.07));
+            background: linear-gradient(150deg, rgba(240, 168, 96, 0.14), rgba(157, 78, 221, 0.12), rgba(67, 97, 238, 0.08));
             border: 1px solid var(--glass-border);
-            border-radius: 28px;
+            border-radius: 30px;
             box-shadow: var(--shadow-lg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -1270,9 +1314,30 @@
             pointer-events: none;
         }
 
+        /* The photograph itself becomes the light in the room: a tiny version
+           of it is blurred across the whole hero so the copy sits inside its colour. */
+        .archive-hero::after {
+            content: '';
+            position: absolute;
+            inset: -18%;
+            z-index: 0;
+            background: url('assets/love.webp') center 42% / cover no-repeat;
+            filter: blur(42px) saturate(1.35) brightness(0.9);
+            opacity: 0.17;
+            transform: scale(1.08);
+            mix-blend-mode: screen;
+            animation: heroWash 22s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes heroWash {
+            from { transform: scale(1.06) translate3d(-1%, 0, 0); opacity: 0.12; }
+            to   { transform: scale(1.16) translate3d(1%, -1%, 0); opacity: 0.22; }
+        }
+
         .archive-hero-copy {
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
 
         .archive-hero .main-title {
@@ -1283,16 +1348,134 @@
             margin: 0 auto 24px;
         }
 
+        .hero-index {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .hero-index a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--text-muted);
+            font-size: 0.76rem;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-servo);
+        }
+
+        .hero-index i {
+            color: var(--hour);
+            font-size: 0.78rem;
+        }
+
+        .hero-index a:hover,
+        .hero-index a:focus-visible {
+            color: #fff;
+            border-color: rgba(240, 168, 96, 0.6);
+            background: rgba(240, 168, 96, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Floating hearts that drift up out of the frame */
+        .hero-hearts {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-hearts i {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            font-style: normal;
+            font-size: calc(13px * var(--s, 1));
+            color: var(--c, #ff8fb8);
+            opacity: 0;
+            filter: drop-shadow(0 0 7px rgba(255, 45, 149, 0.55));
+            animation: heroFloat 7.5s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes heroFloat {
+            0%   { opacity: 0; transform: translateY(16px) scale(0.55) rotate(-10deg); }
+            18%  { opacity: 0.9; }
+            72%  { opacity: 0.55; }
+            100% { opacity: 0; transform: translateY(-78px) scale(1.1) rotate(12deg); }
+        }
+
         .hero-photo-frame {
             position: relative;
-            z-index: 1;
-            width: min(78vw, 330px);
-            margin: 0 auto;
-            padding: 12px 12px 0;
-            background: var(--paper);
-            border-radius: 8px;
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-            --tilt: -2.2deg;
+            z-index: 2;
+            width: min(84vw, 400px);
+            margin: 10px auto 0;
+            padding: 13px 13px 0;
+            background: linear-gradient(160deg, #fffefb, #f3e9da);
+            border-radius: 10px;
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            --tilt: -2.4deg;
+        }
+
+        /* A soft, rotating aura borrowed from the photo's own colours */
+        .hero-photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -17px;
+            z-index: -1;
+            border-radius: 24px;
+            background: conic-gradient(from 180deg,
+                rgba(255, 45, 149, 0.75), rgba(255, 209, 102, 0.55),
+                rgba(76, 201, 240, 0.5), rgba(157, 78, 221, 0.75),
+                rgba(255, 45, 149, 0.75));
+            filter: blur(22px);
+            opacity: 0.4;
+            animation: heroAura 16s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heroAura {
+            to { transform: rotate(1turn); }
+        }
+
+        /* A keepsake stamp tucked over the corner of the print */
+        .hero-kept {
+            position: absolute;
+            top: -20px;
+            right: -14px;
+            z-index: 6;
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-content: center;
+            border: 2px dashed rgba(43, 36, 64, 0.42);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff3cf, #ffd166 55%, #e0a02c);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+            color: var(--paper-ink);
+            font-family: var(--typewriter);
+            font-size: 0.5rem;
+            letter-spacing: 0.13em;
+            line-height: 1.25;
+            text-align: center;
+            text-transform: uppercase;
+            transform: rotate(9deg);
+        }
+
+        .hero-kept b {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            line-height: 1;
+            color: var(--red);
         }
 
         .hero-photo-frame img {
@@ -1310,10 +1493,54 @@
         .hero-photo-frame .hero-love {
             position: relative;
             display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
             isolation: isolate;
             overflow: hidden;
             border-radius: 5px;
             background: var(--paper, #fdfdfa);
+            cursor: zoom-in;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .hero-photo-frame .hero-love:focus-visible {
+            outline: 2px solid var(--hour);
+            outline-offset: 4px;
+        }
+
+        .hero-love-hint {
+            position: absolute;
+            right: 9px;
+            bottom: 9px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            background: rgba(11, 9, 26, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff;
+            font-size: 0.62rem;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .hero-photo-frame .hero-love:hover .hero-love-hint,
+        .hero-photo-frame .hero-love:focus-visible .hero-love-hint {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (hover: none) {
+            .hero-love-hint { opacity: 0.9; transform: none; }
         }
         .hero-photo-frame .hero-love-img {
             position: relative;
@@ -1786,6 +2013,122 @@
             font-size: 0.7rem;
             letter-spacing: 0.14em;
             color: var(--text-muted);
+        }
+
+        /* ---------- The hero print, opened ---------- */
+        .love-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 1600;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: rgba(6, 4, 16, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .love-viewer.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        body.love-open { overflow: hidden; }
+
+        .love-viewer figure {
+            position: relative;
+            width: min(94vw, 1040px);
+            padding: 14px 14px 0;
+            background: linear-gradient(160deg, #fffefb, #f3e9da);
+            border-radius: 10px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9) rotate(-1.4deg);
+            transition: transform 0.45s var(--ease-out);
+        }
+
+        .love-viewer.open figure { transform: scale(1) rotate(-0.5deg); }
+
+        .love-viewer picture { display: block; }
+
+        .love-viewer img {
+            width: 100%;
+            max-height: 74vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 5px;
+            background: #0b091a;
+        }
+
+        .love-viewer figcaption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px 16px;
+            padding: 12px 6px 15px;
+            color: var(--paper-ink);
+        }
+
+        .love-viewer figcaption span {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1.2;
+        }
+
+        .love-viewer figcaption em {
+            font-family: var(--typewriter);
+            font-size: 0.62rem;
+            font-style: normal;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(43, 36, 64, 0.55);
+        }
+
+        .love-viewer-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 3;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            background: rgba(23, 19, 51, 0.92);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .love-viewer-close:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+            transform: rotate(90deg);
+        }
+
+        .love-viewer-tip {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--typewriter);
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .love-viewer { padding: 48px 12px 56px; }
+            .love-viewer figure { padding: 9px 9px 0; }
+            .love-viewer img { max-height: 64vh; }
         }
 
         /* ---------- Timeline ---------- */
@@ -3902,14 +4245,16 @@
 
         @media (min-width: 860px) {
             .archive-hero {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
                 text-align: left;
-                padding: 46px 40px;
-                gap: 34px;
+                padding: 56px 50px;
+                gap: 48px;
             }
-            .archive-hero .subtitle { margin: 0 0 26px; }
+            .archive-hero .subtitle { margin: 0 0 26px; max-width: 54ch; }
             .hero-actions { justify-content: flex-start; }
-            .hero-photo-frame { width: min(38vw, 360px); margin: 0; }
+            .hero-index { justify-content: flex-start; }
+            .hero-photo-frame { width: 100%; max-width: 440px; margin: 0; justify-self: end; }
+            .hero-kept { top: -16px; right: -18px; }
             .deck-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
@@ -3939,7 +4284,12 @@
 
         @media (prefers-reduced-motion: reduce) {
             .archive-hero::before,
+            .archive-hero::after,
+            .hero-photo-frame::before,
+            .hero-hearts i,
+            .entry-bg,
             .capsule-ring { animation: none; }
+            .hero-hearts { display: none; }
             .flip-inner { transition: none; }
         }
 
@@ -4081,10 +4431,12 @@
 <body class="is-locked">
     <!-- Entry Overlay: one tap satisfies the browser autoplay gesture requirement -->
     <div class="entry-overlay" id="entryOverlay" onclick="enterSite()">
+        <div class="entry-bg" aria-hidden="true"></div>
         <div class="entry-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="entry-heart" aria-hidden="true">❤️</div>
+        <div class="entry-heart" aria-hidden="true"><img src="assets/love.webp" alt="" width="96" height="96"></div>
         <div>
             <p class="entry-kicker">Since 4 September 2024</p>
+            <p class="entry-title">Our Memory Archive</p>
             <p class="entry-sub">Photographs, recordings, letters sealed for a future date, and the days we have already planned out loud. Tap to come in. The music starts when you do.</p>
         </div>
         <button class="entry-open-btn" onclick="event.stopPropagation(); enterSite(true)">
@@ -4111,8 +4463,8 @@
     <!-- Top Sticky Bar -->
     <div class="container" style="padding-bottom: 0;">
         <nav class="top-navbar">
-            <a href="#home" class="brand-pill" data-page="home">
-                <i class="fas fa-box-archive"></i>
+            <a href="#home" class="brand-pill" data-page="home" aria-label="Our Archive home">
+                <img class="brand-mark" src="assets/love.webp" width="28" height="28" alt="">
                 <span>Our Archive</span>
             </a>
             
@@ -4169,6 +4521,14 @@
 
         <!-- Archive Hero -->
         <section class="archive-hero">
+            <span class="hero-hearts" aria-hidden="true">
+                <i style="--x:58%; --y:26%; --s:.8;  --d:0s;   --c:#ff9ec4">♥</i>
+                <i style="--x:88%; --y:18%; --s:.55; --d:1.6s; --c:#ffd166">♥</i>
+                <i style="--x:72%; --y:58%; --s:.65; --d:3.1s; --c:#ff8fb8">♥</i>
+                <i style="--x:94%; --y:62%; --s:.9;  --d:4.4s; --c:#4cc9f0">♥</i>
+                <i style="--x:48%; --y:10%; --s:.5;  --d:5.2s; --c:#ffd166">♥</i>
+            </span>
+
             <div class="archive-hero-copy">
                 <svg class="bot bot-greeter" data-bot viewBox="0 0 120 152" aria-hidden="true" focusable="false">
                     <path d="M60 30 V15" stroke="#c96f3a" stroke-width="3" stroke-linecap="round"/>
@@ -4202,8 +4562,8 @@
                 </svg>
                 <span class="eyebrow">Chapter one · The two of us</span>
                 <div class="dy-ribbon" id="dayRibbon" hidden></div>
-                <h1 class="main-title" id="mainTitle" aria-label="Our Memory Archive"></h1>
-                <p class="subtitle">It started as a birthday page. It's the archive now: the photographs we keep, the things we share without discussing them, the days already planned out loud.</p>
+                <h1 class="main-title" id="mainTitle">Our Memory Archive</h1>
+                <p class="subtitle">A home for the photographs we keep, the recordings we replay, and the days we have already planned out loud. Nothing here expires.</p>
                 <div class="hero-actions">
                     <a href="#memories" class="btn-hero btn-hero-primary" onclick="showPage('memories'); return false;">
                         <i class="fas fa-photo-film"></i> Open The Memories
@@ -4212,26 +4572,33 @@
                         <i class="fas fa-route"></i> What's Next
                     </a>
                 </div>
+                <ul class="hero-index" aria-label="Jump into the archive">
+                    <li><a href="#memories" onclick="showPage('memories'); return false;"><i class="fas fa-photo-film" aria-hidden="true"></i> Memory wall</a></li>
+                    <li><a href="#shared" onclick="showPage('shared'); return false;"><i class="fas fa-people-arrows" aria-hidden="true"></i> What we share</a></li>
+                    <li><a href="#days" onclick="showPage('days'); return false;"><i class="fas fa-calendar-heart" aria-hidden="true"></i> The days</a></li>
+                </ul>
             </div>
 
             <figure class="hero-photo-frame">
+                <span class="hero-kept" aria-hidden="true"><b>♥</b>kept</span>
                 <span class="hud" data-hud="iso 400 · 35mm · f/1.8 · golden hour" aria-hidden="true">
                     <i class="hud-bracket tl"></i><i class="hud-bracket tr"></i>
                     <i class="hud-bracket bl"></i><i class="hud-bracket br"></i>
                     <i class="hud-reticle"></i>
                     <b class="hud-readout"><span class="rec">●</span> <span data-hud-text></span></b>
                 </span>
-                <span class="hero-love" aria-hidden="true">
+                <button class="hero-love" type="button" onclick="openHeroLove()" aria-label="Open the picture full screen">
                     <picture>
                         <source srcset="assets/love.webp" type="image/webp">
                         <img class="hero-love-img" src="assets/love.png" width="1402" height="1122"
-                             alt="" decoding="async" fetchpriority="high">
+                             alt="The picture we keep at the top of the archive" decoding="async" fetchpriority="high">
                     </picture>
-                    <span class="hero-love-echo" style="background-image:url('assets/love.png')"></span>
-                </span>
+                    <span class="hero-love-echo" style="background-image:url('assets/love.webp')"></span>
+                    <span class="hero-love-hint"><i class="fas fa-expand" aria-hidden="true"></i> Take a closer look</span>
+                </button>
                 <div class="polaroid-tape"></div>
-                <figcaption class="polaroid-cap">The sign on the shelf already knew</figcaption>
-                <div class="polaroid-stamp">Home · filed ahead</div>
+                <figcaption class="polaroid-cap">The frame we keep coming back to</figcaption>
+                <div class="polaroid-stamp">File 001 · permanent</div>
             </figure>
         </section>
 
@@ -4380,7 +4747,7 @@
 
                 <div class="inline-polaroid">
                     <div class="polaroid-tape"></div>
-                    <div class="polaroid-cap">Brilliant, unedited 🎈</div>
+                    <div class="polaroid-cap">Unfiltered, exactly as kept 🎈</div>
                 </div>
             </div>
         </section>
@@ -4435,7 +4802,7 @@
                         <p>If you're reading this, the years did what years do. They went fast, and we let them.</p>
                         <p>Here's what I want you to remember from the early days: it was never the big moments. It was the sofa, the sign on the shelf, the café table, the sunset we kept driving out to. It was choosing the same person again on the unremarkable Tuesdays.</p>
                         <p>Whatever has been added to the wall since I wrote this, good. That was the whole plan. Keep the clock running and keep filing the days.</p>
-                        <p class="sig">— Fred</p>
+                        <p class="sig">— us, earlier</p>
                     </div>
                     <p class="capsule-when" id="capsuleWhen">Sealed September 4, 2024 · Tap the seal to read it early (I don't mind)</p>
                 </div>
@@ -4586,6 +4953,22 @@
         <span class="lb-counter" id="lightboxCount"></span>
     </div>
 
+    <!-- The hero print, held up to the light -->
+    <div class="love-viewer" id="loveViewer" role="dialog" aria-modal="true" aria-label="The picture at the top of the archive" aria-hidden="true" onclick="closeHeroLoveOnBackdrop(event)">
+        <button class="love-viewer-close" type="button" onclick="closeHeroLove()" aria-label="Close picture"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        <figure>
+            <picture>
+                <source srcset="assets/love.webp" type="image/webp">
+                <img src="assets/love.png" width="1402" height="1122" alt="The picture we keep at the top of the archive" decoding="async">
+            </picture>
+            <figcaption>
+                <span>The frame we keep coming back to</span>
+                <em>File 001 · permanent</em>
+            </figcaption>
+        </figure>
+        <p class="love-viewer-tip">Tap anywhere to put it back</p>
+    </div>
+
     <!-- Pin a print: the wall's own sheet -->
     <div class="pin-sheet" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
         <div class="pin-card">
@@ -4719,7 +5102,7 @@
             <div class="pin-fields">
                 <label class="pin-field">
                     <span>What to call it</span>
-                    <input type="text" id="ocdName" maxlength="40" autocomplete="off" placeholder="Brilliant's birthday">
+                    <input type="text" id="ocdName" maxlength="40" autocomplete="off" placeholder="A birthday">
                 </label>
                 <label class="pin-field">
                     <span>Kind of day</span>
@@ -6172,6 +6555,35 @@
             }, 3000);
         }
 
+        /* ---------- The hero print, opened ---------- */
+        function openHeroLove() {
+            const viewer = document.getElementById('loveViewer');
+            if (!viewer) return;
+            viewer.classList.add('open');
+            viewer.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('love-open');
+            const close = viewer.querySelector('.love-viewer-close');
+            if (close) close.focus({ preventScroll: true });
+        }
+
+        function closeHeroLove() {
+            const viewer = document.getElementById('loveViewer');
+            if (!viewer || !viewer.classList.contains('open')) return;
+            viewer.classList.remove('open');
+            viewer.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('love-open');
+            const opener = document.querySelector('.hero-love');
+            if (opener) opener.focus({ preventScroll: true });
+        }
+
+        function closeHeroLoveOnBackdrop(event) {
+            if (event.target === event.currentTarget) closeHeroLove();
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeHeroLove();
+        });
+
         /* ==========================================================================
            8. BIRTHDAY REASON GENERATOR
            ========================================================================== */
@@ -6257,7 +6669,7 @@
                             <div class="decree-box">
                                 <div class="decree-title">Royal Decree Of The Birthday Queen</div>
                                 <p class="decree-text">
-                                    By the cosmic order of the stars, <strong>${esc((occById('brill') || {}).who || 'Brilliant')}</strong> is hereby crowned Queen of her ${esc(occEdition(occById('brill'), new Date()) ? ordinal(occEdition(occById('brill'), new Date())) : 'latest')} year: today, this new chapter, and every good thing coming her way. Sealed with cake, confetti, and best wishes.
+                                    By the cosmic order of the stars, <strong>you</strong> are hereby crowned Queen of your ${esc(occEdition(occById('brill'), new Date()) ? ordinal(occEdition(occById('brill'), new Date())) : 'latest')} year: today, this new chapter, and every good thing coming your way. Sealed with cake, confetti, and best wishes.
                                 </p>
                                 <button onclick="triggerFireworksBurst()" class="final-yes-btn">
                                     <i class="fas fa-sparkles"></i> Launch More Fireworks!
@@ -6912,10 +7324,10 @@
         const SEED_IDS = ['brill', 'fred', 'ours', 'valentine', 'girlfriend', 'christmas'];
 
         const OCCASION_SEEDS = [
-            { id: 'brill', title: "Brilliant's birthday", who: 'Brilliant', kind: 'birthday',
+            { id: 'brill', title: 'Her birthday', who: '', kind: 'birthday',
               month: 10, day: 18, year: 2005, color: '#ff6bcb',
               note: 'The day this was originally a page about.' },
-            { id: 'fred', title: "Fred's birthday", who: 'Fred', kind: 'birthday',
+            { id: 'fred', title: 'His birthday', who: '', kind: 'birthday',
               month: 2, day: 7, year: null, color: '#4cc9f0',
               note: 'The one who builds things instead of saying them.' },
             { id: 'ours', title: 'Our anniversary', who: 'us', kind: 'anniversary',
@@ -6923,7 +7335,7 @@
               note: 'The clock start. Nothing remarkable happened, which is the point.' },
             { id: 'valentine', title: "Valentine's Day", who: '', kind: 'holiday',
               month: 2, day: 14, year: null, color: '#ef476f', note: '' },
-            { id: 'girlfriend', title: "Girlfriend's Day", who: 'Brilliant', kind: 'holiday',
+            { id: 'girlfriend', title: "Girlfriend's Day", who: '', kind: 'holiday',
               month: 8, day: 1, year: null, color: '#ffd166', note: '' },
             { id: 'christmas', title: 'Christmas', who: '', kind: 'holiday',
               month: 12, day: 25, year: null, color: '#06d6a0', note: '' }
@@ -7546,7 +7958,7 @@
                     occasion: occ.id, occasionTitle: occ.title,
                     title: `${occ.title} · ${fmtDate(new Date(openAt))}`,
                     letter, openAt, createdAt: Date.now(),
-                    from: 'Fred', read: false,
+                    from: 'us', read: false,
                     items: wshDraft.items.map(({ url, ...rest }) => rest)
                 };
                 await putWish(rec);
@@ -7755,7 +8167,7 @@
             refreshOccasionCopy();
             if (!list.length) {
                 ribbon.hidden = true;
-                title.textContent = '';
+                title.textContent = 'Our Memory Archive';
                 document.documentElement.style.removeProperty('--acc-today');
                 return;
             }
@@ -7859,7 +8271,7 @@
                     for (const it of (w.items || [])) {
                         media.push({ kind: it.kind, name: it.name, ms: it.ms, data: await blobToDataUrl(it.blob) });
                     }
-                    parts.push({ title: w.title, letter: w.letter || '', from: w.from || 'Fred', sealed: !wishIsOpen(w), media });
+                    parts.push({ title: w.title, letter: w.letter || '', from: w.from || 'us', sealed: !wishIsOpen(w), media });
                 }
                 const html = storyHtml(occ, parts);
                 const blob = new Blob([html], { type: 'text/html' });
