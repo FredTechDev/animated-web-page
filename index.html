@@ -7,12 +7,13 @@
     <meta name="description" content="The archive Fred &amp; Brilliant keep: photographs, recordings, sealed letters, and the days already planned out loud.">
     <title>Our Memory Archive</title>
 
-    <!-- Site icon: a framed picture, not a photograph -->
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Site icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" href="assets/favicon.ico" sizes="any">
     <meta property="og:title" content="Our Memory Archive">
     <meta property="og:description" content="Photographs, recordings, sealed letters, and the days already planned out loud.">
@@ -1303,6 +1304,53 @@
 
         .hero-photo-frame .polaroid-cap {
             padding: 10px 4px 14px;
+        }
+
+        /* ---------- Hero photograph, framed & breathing ---------- */
+        .hero-photo-frame .hero-love {
+            position: relative;
+            display: block;
+            isolation: isolate;
+            overflow: hidden;
+            border-radius: 5px;
+            background: var(--paper, #fdfdfa);
+        }
+        .hero-photo-frame .hero-love-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 5px;
+            animation: heroLoveZoom 14s ease-in-out infinite alternate;
+            transform-origin: center;
+            will-change: transform;
+        }
+        /* A soft, blurred echo of the same photograph glowing behind the frame */
+        .hero-photo-frame .hero-love-echo {
+            position: absolute;
+            inset: -6%;
+            z-index: 0;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(18px) saturate(1.4) brightness(1.05);
+            opacity: 0.55;
+            transform: scale(1.08);
+            animation: heroLoveEcho 9s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes heroLoveZoom {
+            from { transform: scale(1.0001) translate3d(0, 0, 0); }
+            to   { transform: scale(1.06)   translate3d(0, -1.2%, 0); }
+        }
+        @keyframes heroLoveEcho {
+            from { transform: scale(1.06) translate3d(0, 0, 0); opacity: 0.45; }
+            to   { transform: scale(1.14) translate3d(0, 2%, 0); opacity: 0.7; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-photo-frame .hero-love-img,
+            .hero-photo-frame .hero-love-echo { animation: none !important; }
         }
 
         /* ---------- The three of us ---------- */
@@ -4037,7 +4085,6 @@
         <div class="entry-heart" aria-hidden="true">❤️</div>
         <div>
             <p class="entry-kicker">Since 4 September 2024</p>
-            <h1 class="entry-title">Fred &amp; Brilliant</h1>
             <p class="entry-sub">Photographs, recordings, letters sealed for a future date, and the days we have already planned out loud. Tap to come in. The music starts when you do.</p>
         </div>
         <button class="entry-open-btn" onclick="event.stopPropagation(); enterSite(true)">
@@ -4155,7 +4202,7 @@
                 </svg>
                 <span class="eyebrow">Chapter one · The two of us</span>
                 <div class="dy-ribbon" id="dayRibbon" hidden></div>
-                <h1 class="main-title" id="mainTitle">Fred &amp; Brilliant</h1>
+                <h1 class="main-title" id="mainTitle" aria-label="Our Memory Archive"></h1>
                 <p class="subtitle">It started as a birthday page. It's the archive now: the photographs we keep, the things we share without discussing them, the days already planned out loud.</p>
                 <div class="hero-actions">
                     <a href="#memories" class="btn-hero btn-hero-primary" onclick="showPage('memories'); return false;">
@@ -4173,6 +4220,14 @@
                     <i class="hud-bracket bl"></i><i class="hud-bracket br"></i>
                     <i class="hud-reticle"></i>
                     <b class="hud-readout"><span class="rec">●</span> <span data-hud-text></span></b>
+                </span>
+                <span class="hero-love" aria-hidden="true">
+                    <picture>
+                        <source srcset="assets/love.webp" type="image/webp">
+                        <img class="hero-love-img" src="assets/love.png" width="1402" height="1122"
+                             alt="" decoding="async" fetchpriority="high">
+                    </picture>
+                    <span class="hero-love-echo" style="background-image:url('assets/love.png')"></span>
                 </span>
                 <div class="polaroid-tape"></div>
                 <figcaption class="polaroid-cap">The sign on the shelf already knew</figcaption>
@@ -4219,7 +4274,6 @@
             <div class="cast-grid">
                 <article class="cast-card">
                     <span class="cast-avatar cast-avatar--icon" aria-hidden="true"><i class="fas fa-user"></i></span>
-                    <h3 class="cast-name">Brilliant</h3>
                     <p class="cast-role">Kind heart · Bright mind · Beautiful soul</p>
                     <ul class="cast-lines">
                         <li>The reason this page exists at all.</li>
@@ -4229,7 +4283,6 @@
                 </article>
                 <article class="cast-card">
                     <span class="cast-avatar cast-avatar--icon" aria-hidden="true"><i class="fas fa-user"></i></span>
-                    <h3 class="cast-name">Fred</h3>
                     <p class="cast-role">The Tech Magician</p>
                     <ul class="cast-lines">
                         <li>Build · Innovate · Create · Impact.</li>
@@ -4478,7 +4531,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>Built as an archive, not an occasion. <span class="heart-beat">❤</span> for Brilliant, Fred and the little prince we keep picturing.</p>
+            <p>Built as an archive, not an occasion. <span class="heart-beat">❤</span> for the little prince we keep picturing.</p>
             <p>The wall grows. The clock keeps running. There's a lot we still haven't done yet.</p>
             <p class="footer-credit">Music: “Gymnopédie No. 1” (Erik Satie), arrangement by Kevin MacLeod (incompetech.com), CC BY 4.0</p>
             <a href="#home" class="back-to-top" onclick="showPage('home'); return false;"><i class="fas fa-arrow-up"></i> Back To The Top</a>
@@ -7702,7 +7755,7 @@
             refreshOccasionCopy();
             if (!list.length) {
                 ribbon.hidden = true;
-                title.textContent = 'Fred & Brilliant';
+                title.textContent = '';
                 document.documentElement.style.removeProperty('--acc-today');
                 return;
             }
