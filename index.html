@@ -458,56 +458,71 @@
             pointer-events: none;
         }
 
-        /* The photograph becomes the light behind the doorway */
-        .entry-bg {
-            position: absolute;
-            inset: -10%;
-            z-index: 0;
-            background: url('assets/love.webp') center 40% / cover no-repeat;
-            filter: blur(20px) saturate(1.3) brightness(0.52);
-            opacity: 0.6;
-            transform: scale(1.06);
-            animation: entryBreath 18s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
-
-        @keyframes entryBreath {
-            from { transform: scale(1.04) translate3d(-1%, 0, 0); opacity: 0.5; }
-            to   { transform: scale(1.12) translate3d(1%, -1%, 0); opacity: 0.66; }
-        }
-
-        .entry-overlay > :not(.entry-bg):not(.entry-frame) {
+        /* The print itself, up front, where it can actually be seen */
+        .entry-overlay > :not(.entry-frame) {
             position: relative;
             z-index: 2;
         }
 
-        .entry-heart {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            color: #fff;
-            background: linear-gradient(45deg, var(--primary-pink), var(--gold));
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 0 0 rgba(255, 45, 149, 0.5);
-            overflow: hidden;
-            animation: entryPulse 1.8s ease-in-out infinite;
+        .entry-photo {
+            width: min(68vw, 300px);
+            margin: 0 auto;
+            padding: 9px 9px 0;
+            background: linear-gradient(160deg, #fffefb, #f3e9da);
+            border-radius: 10px;
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            transform: rotate(-2.2deg);
+            animation: entryPhotoFloat 7s ease-in-out infinite alternate;
         }
 
-        .entry-heart img {
+        .entry-photo::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 70px;
+            height: 22px;
+            transform: translateX(-50%) rotate(-3deg);
+            background: rgba(255, 209, 102, 0.55);
+            border-radius: 2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .entry-photo picture { display: block; }
+
+        .entry-photo img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
+            height: auto;
             display: block;
+            border-radius: 5px;
         }
 
-        @keyframes entryPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 149, 0.45); transform: scale(1); }
-            50% { box-shadow: 0 0 0 22px rgba(255, 45, 149, 0); transform: scale(1.07); }
+        .entry-photo figcaption {
+            display: block;
+            padding: 7px 4px 9px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            line-height: 1.15;
+            color: var(--paper-ink);
+            text-align: center;
+        }
+
+        @keyframes entryPhotoFloat {
+            from { transform: rotate(-2.2deg) translateY(0); }
+            to   { transform: rotate(-0.9deg) translateY(-6px); }
+        }
+
+        /* Short screens still get the whole doorway, just scrollable */
+        @media (max-height: 780px) {
+            .entry-overlay {
+                justify-content: flex-start;
+                gap: 14px;
+                padding: 18px 20px 24px;
+                overflow-y: auto;
+            }
+            .entry-photo { width: min(56vw, 210px); }
+            .entry-title { font-size: clamp(1.8rem, 7.5vw, 2.6rem); }
+            .entry-sub { font-size: 0.88rem; }
         }
 
         .entry-kicker {
@@ -1314,25 +1329,17 @@
             pointer-events: none;
         }
 
-        /* The photograph itself becomes the light in the room: a tiny version
-           of it is blurred across the whole hero so the copy sits inside its colour. */
+        /* Warm light behind the copy, kept separate from the print itself so
+           the picture is never mistaken for a background texture. */
         .archive-hero::after {
             content: '';
             position: absolute;
-            inset: -18%;
+            inset: -20%;
             z-index: 0;
-            background: url('assets/love.webp') center 42% / cover no-repeat;
-            filter: blur(42px) saturate(1.35) brightness(0.9);
-            opacity: 0.17;
-            transform: scale(1.08);
-            mix-blend-mode: screen;
-            animation: heroWash 22s ease-in-out infinite alternate;
+            background:
+                radial-gradient(circle at 76% 36%, rgba(255, 45, 149, 0.16), transparent 42%),
+                radial-gradient(circle at 22% 82%, rgba(76, 201, 240, 0.1), transparent 46%);
             pointer-events: none;
-        }
-
-        @keyframes heroWash {
-            from { transform: scale(1.06) translate3d(-1%, 0, 0); opacity: 0.12; }
-            to   { transform: scale(1.16) translate3d(1%, -1%, 0); opacity: 0.22; }
         }
 
         .archive-hero-copy {
@@ -4243,6 +4250,35 @@
             }
         }
 
+        /* Phones get the print first — the picture should be the first thing
+           on the landing page, not something hiding behind the copy. */
+        @media (max-width: 859px) {
+            .archive-hero {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 26px 16px 28px;
+            }
+            .hero-photo-frame {
+                order: -1;
+                /* Sized so the print, the title, the copy and the buttons all
+                   land in the first screen — no scrolling to find the page. */
+                width: min(70vw, 300px);
+                margin: 4px auto 0;
+                --tilt: -1.8deg;
+            }
+            .hero-photo-frame .polaroid-cap { font-size: 1.05rem; padding: 7px 4px 9px; }
+            .hero-photo-frame .polaroid-stamp { font-size: 0.52rem; padding-bottom: 8px; margin-top: -6px; }
+            .hero-kept { width: 50px; height: 50px; top: -12px; right: -8px; font-size: 0.45rem; }
+            .hero-kept b { font-size: 0.9rem; }
+            .bot-greeter { width: 46px; margin: 0 auto 6px; }
+            .archive-hero .main-title { font-size: clamp(2.35rem, 10.5vw, 3.4rem); margin-bottom: 10px; }
+            .archive-hero .subtitle { font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px; }
+            .hero-actions { gap: 10px; }
+            .hero-actions .btn-hero { padding: 12px 20px; font-size: 0.92rem; }
+            .hero-index { margin-top: 16px; gap: 6px; }
+            .hero-index a { padding: 7px 11px; font-size: 0.7rem; }
+        }
+
         @media (min-width: 860px) {
             .archive-hero {
                 grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -4287,7 +4323,7 @@
             .archive-hero::after,
             .hero-photo-frame::before,
             .hero-hearts i,
-            .entry-bg,
+            .entry-photo,
             .capsule-ring { animation: none; }
             .hero-hearts { display: none; }
             .flip-inner { transition: none; }
@@ -4431,9 +4467,14 @@
 <body class="is-locked">
     <!-- Entry Overlay: one tap satisfies the browser autoplay gesture requirement -->
     <div class="entry-overlay" id="entryOverlay" onclick="enterSite()">
-        <div class="entry-bg" aria-hidden="true"></div>
         <div class="entry-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="entry-heart" aria-hidden="true"><img src="assets/love.webp" alt="" width="96" height="96"></div>
+        <figure class="entry-photo" aria-hidden="true">
+            <picture>
+                <source srcset="assets/love.webp" type="image/webp">
+                <img src="assets/love.png" alt="" width="1402" height="1122">
+            </picture>
+            <figcaption>File 001 · the frame we keep</figcaption>
+        </figure>
         <div>
             <p class="entry-kicker">Since 4 September 2024</p>
             <p class="entry-title">Our Memory Archive</p>
@@ -5186,6 +5227,10 @@
             initCapsuleCountdown();
             showPage(pageFromHash(), false);
             initMotion();
+            // The landing hero is the page's handshake; never let an observer
+            // decide whether the first screen is allowed to be seen.
+            document.querySelectorAll('.archive-hero-copy, .hero-photo-frame')
+                .forEach(el => el.classList.add('is-in'));
             initAnimeLayer();
             runBootLog();
             initTouchLife();
@@ -5954,20 +5999,22 @@
             '.dy-next', '.dy-card', '.wsh-item'
         ].join(', ');
 
-        const revealObserver = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                entry.target.classList.add('is-in');
-                shineOn(entry.target);
-                revealObserver.unobserve(entry.target);
-            }
-        }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+        const revealObserver = 'IntersectionObserver' in window
+            ? new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add('is-in');
+                    shineOn(entry.target);
+                    revealObserver.unobserve(entry.target);
+                }
+            }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' })
+            : null;
 
         function armReveals(root = document) {
             const units = Array.from(root.querySelectorAll(RV_UNITS)).filter(el => !el.dataset.rvArmed);
             if (!units.length) return;
 
-            if (REDUCED.matches) {
+            if (REDUCED.matches || !revealObserver) {
                 units.forEach(el => { el.dataset.rvArmed = '1'; el.classList.add('is-in'); });
                 return;
             }
