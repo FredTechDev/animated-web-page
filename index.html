@@ -1428,8 +1428,27 @@
             padding: 13px 13px 0;
             background: linear-gradient(160deg, #fffefb, #f3e9da);
             border-radius: 10px;
-            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            /* The black shadow plus two offset paper edges: the print reads as
+               the top sheet of a stack that has been kept for years. */
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.62),
+                16px 18px 0 -2px #efe2cf,
+                16px 18px 0 -1px rgba(255, 209, 102, 0.35),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
             --tilt: -2.4deg;
+        }
+
+        /* A round lock-screen version of the same print, like a locket pinned
+           to the sheet — the icon and the hero are literally the same picture. */
+        .hero-seal {
+            position: absolute;
+            z-index: 6;
+            pointer-events: none;
+            border-radius: 50%;
+            background: url('assets/love.webp') center / cover no-repeat;
+            border: 2px solid rgba(255, 209, 102, 0.9);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(255, 255, 255, 0.28);
+            transform: rotate(-9deg);
         }
 
         /* A soft, rotating aura borrowed from the photo's own colours */
@@ -1857,7 +1876,7 @@
         /* 1. blur-to-focus reveal, then 2. subtle living breathing (from the sketchbook template) */
         @keyframes memoryFocus {
             0%   { filter: blur(18px); opacity: 0; transform: scale(0.95); }
-            100% { filter: blur(var(--memory-blur, 1.5px)); opacity: 0.95; transform: scale(1); }
+            100% { filter: blur(var(--memory-blur, 0px)); opacity: 1; transform: scale(1); }
         }
         @keyframes gentleFloat {
             0%   { transform: translateY(0px); }
@@ -1874,8 +1893,9 @@
             display: block;
             border-radius: 4px;
             background: #171333;
-            /* A memory print opens softly blurred, gently focuses, then breathes.
-               --memory-blur: 0 = crisp · 1.5px = sharp · 3-4px = dreamy. */
+            /* A memory print opens softly blurred, focuses, then breathes.
+               It always settles crisp — --memory-blur lets a future print opt
+               into a dreamier look without blurring everything by default. */
             animation:
                 memoryFocus 0.5s ease-out both,
                 gentleFloat 5s ease-in-out 1s infinite alternate;
@@ -1895,6 +1915,29 @@
             border-radius: 3px;
             box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35);
         }
+
+        /* A clip on the wall shows its poster frame plus a clear play mark */
+        .polaroid-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 3;
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 50%;
+            background: rgba(11, 9, 26, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: #fff;
+            font-size: 1.05rem;
+            pointer-events: none;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+        }
+        .polaroid-play i { margin-left: 3px; }
 
         /* A print filed ahead of the moment it is supposed to happen */
         .polaroid-status {
@@ -1962,14 +2005,18 @@
             visibility: visible;
         }
 
-        .lightbox-img {
+        .lightbox-img,
+        .lightbox-video {
             max-width: 100%;
             max-height: 62vh;
             width: auto;
             border-radius: 6px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
             object-fit: contain;
+            background: #000;
         }
+        .lightbox-img[hidden],
+        .lightbox-video[hidden] { display: none; }
 
         .lightbox-cap {
             font-family: 'Caveat', cursive;
@@ -2715,7 +2762,8 @@
         }
         .pin-drop-label i { color: var(--hour); margin-right: 6px; }
 
-        .pin-drop img {
+        .pin-drop img,
+        .pin-drop video {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -2723,8 +2771,10 @@
             object-fit: cover;
             opacity: 0;
             transition: opacity 0.3s ease;
+            background: #120f24;
         }
-        .pin-drop.has-image img { opacity: 1; }
+        .pin-drop.has-image img,
+        .pin-drop.has-image video { opacity: 1; }
         .pin-drop.has-image .pin-drop-label {
             position: absolute;
             inset: auto 0 0 0;
@@ -4260,16 +4310,17 @@
             }
             .hero-photo-frame {
                 order: -1;
-                /* Sized so the print, the title, the copy and the buttons all
-                   land in the first screen — no scrolling to find the page. */
-                width: min(70vw, 300px);
-                margin: 4px auto 0;
+                /* The print leads the page at nearly full width. It is the
+                   point of the landing screen, not an illustration beside it. */
+                width: min(88vw, 430px);
+                margin: 6px auto 0;
                 --tilt: -1.8deg;
             }
-            .hero-photo-frame .polaroid-cap { font-size: 1.05rem; padding: 7px 4px 9px; }
-            .hero-photo-frame .polaroid-stamp { font-size: 0.52rem; padding-bottom: 8px; margin-top: -6px; }
-            .hero-kept { width: 50px; height: 50px; top: -12px; right: -8px; font-size: 0.45rem; }
-            .hero-kept b { font-size: 0.9rem; }
+            .hero-photo-frame .polaroid-cap { font-size: 1.1rem; padding: 8px 4px 10px; }
+            .hero-photo-frame .polaroid-stamp { font-size: 0.54rem; padding-bottom: 8px; margin-top: -6px; }
+            .hero-kept { width: 54px; height: 54px; top: -13px; right: -9px; font-size: 0.46rem; }
+            .hero-kept b { font-size: 0.95rem; }
+            .hero-seal { width: 64px; height: 64px; left: -16px; bottom: 52px; }
             .bot-greeter { width: 46px; margin: 0 auto 6px; }
             .archive-hero .main-title { font-size: clamp(2.35rem, 10.5vw, 3.4rem); margin-bottom: 10px; }
             .archive-hero .subtitle { font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px; }
@@ -4281,17 +4332,25 @@
 
         @media (min-width: 860px) {
             .archive-hero {
-                grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+                /* The photograph gets the larger share of the cover. */
+                grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
                 text-align: left;
-                padding: 56px 50px;
-                gap: 48px;
+                padding: 48px 50px;
+                gap: 44px;
             }
-            .archive-hero .subtitle { margin: 0 0 26px; max-width: 54ch; }
+            .archive-hero .subtitle { margin: 0 0 26px; max-width: 44ch; }
             .hero-actions { justify-content: flex-start; }
             .hero-index { justify-content: flex-start; }
-            .hero-photo-frame { width: 100%; max-width: 440px; margin: 0; justify-self: end; }
+            .hero-photo-frame { width: 100%; max-width: 620px; margin: 0; justify-self: end; }
             .hero-kept { top: -16px; right: -18px; }
+            .hero-seal { width: 82px; height: 82px; left: -20px; bottom: 62px; }
             .deck-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1280px) {
+            /* The copy column is narrower now, so the title tightens up while
+               the print keeps the bigger share of the cover. */
+            .archive-hero .main-title { font-size: clamp(3.1rem, 5.1vw, 4.9rem); }
         }
 
         @media (min-width: 860px) {
@@ -4302,7 +4361,8 @@
 
         @media (min-width: 900px) {
             .photo-wall { column-count: 3; }
-            .lightbox-img { max-height: 74vh; }
+            .lightbox-img,
+            .lightbox-video { max-height: 74vh; }
             .lb-prev { bottom: auto; top: 50%; left: 26px; transform: translateY(-50%); }
             .lb-next { bottom: auto; top: 50%; right: 26px; transform: translateY(-50%); }
         }
@@ -4327,6 +4387,7 @@
             .capsule-ring { animation: none; }
             .hero-hearts { display: none; }
             .flip-inner { transition: none; }
+            .polaroid img { animation: none; filter: none; }
         }
 
         /* RESPONSIVE MEDIA QUERIES */
@@ -4622,6 +4683,7 @@
 
             <figure class="hero-photo-frame">
                 <span class="hero-kept" aria-hidden="true"><b>♥</b>kept</span>
+                <span class="hero-seal" aria-hidden="true"></span>
                 <span class="hud" data-hud="iso 400 · 35mm · f/1.8 · golden hour" aria-hidden="true">
                     <i class="hud-bracket tl"></i><i class="hud-bracket tr"></i>
                     <i class="hud-bracket bl"></i><i class="hud-bracket br"></i>
@@ -4735,7 +4797,7 @@
 
             <div class="wall-actions">
                 <button class="wall-add" id="wallAdd" type="button">
-                    <i class="fas fa-camera-retro" aria-hidden="true"></i> Pin a print to the wall
+                    <i class="fas fa-camera-retro" aria-hidden="true"></i> Pin a photo or clip
                 </button>
                 <span class="wall-count" id="wallCount" hidden></span>
             </div>
@@ -4984,6 +5046,7 @@
         <button class="lightbox-btn lb-prev" onclick="stepLightbox(-1)" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
         <button class="lightbox-btn lb-next" onclick="stepLightbox(1)" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
         <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <video class="lightbox-video" id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
         <span class="hud lb-hud" id="lbHud" aria-hidden="true">
             <i class="hud-bracket tl"></i><i class="hud-bracket tr"></i>
             <i class="hud-bracket bl"></i><i class="hud-bracket br"></i>
@@ -5017,13 +5080,14 @@
 
             <span class="pin-kicker">New to the archive</span>
             <h3 class="pin-title" id="pinTitle">Pin a print</h3>
-            <p class="pin-hint">Choose a photograph, write what it says, and it goes up on the wall with the rest of them.</p>
+            <p class="pin-hint">Choose a photograph or a short clip, write what it says, and it goes up on the wall with the rest of them.</p>
 
             <label class="pin-drop" id="pinDrop" for="pinFile">
-                <input type="file" id="pinFile" accept="image/*" hidden>
+                <input type="file" id="pinFile" accept="image/*,video/*" hidden>
                 <img id="pinPreview" alt="">
+                <video id="pinPreviewVideo" muted playsinline autoplay loop hidden aria-hidden="true"></video>
                 <span class="pin-drop-label" id="pinDropLabel">
-                    <i class="fas fa-image" aria-hidden="true"></i>Tap to choose a photograph<br>or drop one here
+                    <i class="fas fa-photo-film" aria-hidden="true"></i>Tap to choose a photograph or clip<br>or drop one here
                 </span>
             </label>
 
@@ -6937,17 +7001,21 @@
                 .map((m, i) => ({ ...m, i }))
                 .filter(m => matchesFilter(m, activeFilter));
 
-            wall.innerHTML = wallOrder.map((m, pos) => `
-                <button class="polaroid" data-pos="${pos}" aria-label="Open photo: ${esc(m.cap)}">
+            wall.innerHTML = wallOrder.map((m, pos) => {
+                const clip = m.kind === 'video';
+                return `
+                <button class="polaroid${clip ? ' is-video' : ''}" data-pos="${pos}" aria-label="Open memory: ${esc(m.cap)}">
                     <span class="polaroid-tape"></span>
                     <span class="polaroid-tag">${esc(TAG_LABELS[m.tags[0]] || m.tags[0])}</span>
                     ${m.dream ? '<span class="polaroid-status">pictured · not yet taken</span>' : ''}
                     ${m.pinned ? '<span class="polaroid-status">pinned here</span>' : ''}
+                    ${clip ? '<span class="polaroid-play" aria-hidden="true"><i class="fas fa-play"></i></span>' : ''}
                     <img src="${esc(thumbSrc(m))}" width="${m.w}" height="${m.h}"
                          loading="lazy" decoding="async" alt="${esc(m.cap)}">
                     <span class="polaroid-cap">${esc(m.cap)}</span>
                     <span class="polaroid-stamp">${esc(m.stamp)}</span>
-                </button>`).join('');
+                </button>`;
+            }).join('');
 
             const empty = document.getElementById('wallEmpty');
             empty.hidden = wallOrder.length > 0;
@@ -6986,7 +7054,8 @@
         const DB_VERSION = 2;
         const FULL_EDGE = 1280;
         const THUMB_EDGE = 620;      // the wall asks for this long edge, so the pixels match the attributes
-        const MAX_INPUT_BYTES = 25 * 1024 * 1024;
+        const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+        const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
         const PIN_SHELVES = FILTERS.filter(f => f.key !== 'all');
 
         let pinnedRecords = [];
@@ -7049,6 +7118,7 @@
             }
             return {
                 id: rec.id, slug: 'pinned-' + rec.id, pinned: true,
+                kind: rec.kind || 'image',
                 tags: rec.tags, cap: rec.cap, stamp: rec.stamp,
                 w: rec.w, h: rec.h,
                 thumb: rec.urls.thumb, full: rec.urls.full
@@ -7118,6 +7188,90 @@
             };
         }
 
+        // A clip keeps its original file, plus one frame developed as a wall
+        // print so the wall stays light and the lightbox can start from a poster.
+        function posterFromVideo(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const v = document.createElement('video');
+                let done = false;
+                let timer = 0;
+
+                const clean = () => {
+                    clearTimeout(timer);
+                    v.onseeked = v.onloadedmetadata = v.onloadeddata = v.onerror = null;
+                    v.removeAttribute('src');
+                    try { v.load(); } catch (e) {}
+                    URL.revokeObjectURL(url);
+                };
+                const fail = (msg) => {
+                    if (done) return;
+                    done = true; clean(); reject(new Error(msg));
+                };
+                const finish = (thumbBlob, w, h) => {
+                    if (done) return;
+                    done = true; clean(); resolve({ thumbBlob, w, h });
+                };
+                const grab = () => {
+                    if (done) return;
+                    try {
+                        const iw = v.videoWidth, ih = v.videoHeight;
+                        if (!iw || !ih) return fail('That clip would not open.');
+                        const scale = Math.min(1, THUMB_EDGE / Math.max(iw, ih));
+                        const w = Math.max(1, Math.round(iw * scale));
+                        const h = Math.max(1, Math.round(ih * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#fdfdfa';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(v, 0, 0, w, h);
+                        canvas.toBlob(blob => {
+                            if (blob) finish(blob, w, h);
+                            else fail('That clip would not develop.');
+                        }, 'image/jpeg', 0.82);
+                    } catch (err) {
+                        fail(err && err.message ? err.message : 'That clip would not develop.');
+                    }
+                };
+
+                v.preload = 'auto';
+                v.muted = true;
+                v.playsInline = true;
+                v.onerror = () => fail('That clip would not open.');
+                v.onloadedmetadata = () => {
+                    const d = v.duration;
+                    if (d && isFinite(d) && d > 0.2) {
+                        try { v.currentTime = Math.min(Math.max(d * 0.08, 0.15), d - 0.05); }
+                        catch (e) { grab(); }
+                    }
+                };
+                v.onseeked = grab;
+                v.onloadeddata = () => {
+                    if (!v.duration || !isFinite(v.duration) || v.duration <= 0.2) grab();
+                };
+                timer = setTimeout(grab, 8000);
+                v.src = url;
+            });
+        }
+
+        async function developVideo(file) {
+            const poster = await posterFromVideo(file);
+            return {
+                kind: 'video',
+                fullBlob: file,
+                thumbBlob: poster.thumbBlob,
+                w: poster.w,
+                h: poster.h
+            };
+        }
+
+        async function developMedia(file) {
+            if (/^video\//.test(file.type)) return developVideo(file);
+            return { kind: 'image', ...(await developPrint(file)) };
+        }
+
         function pinError(msg) {
             const el = document.getElementById('pinError');
             if (!el) return;
@@ -7138,23 +7292,39 @@
                 { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
-        const PIN_EMPTY_LABEL = '<i class="fas fa-image" aria-hidden="true"></i>Tap to choose a photograph<br>or drop one here';
+        const PIN_EMPTY_LABEL = '<i class="fas fa-photo-film" aria-hidden="true"></i>Tap to choose a photograph or clip<br>or drop one here';
 
         function showPinPreview(file) {
             const drop = document.getElementById('pinDrop');
             const img = document.getElementById('pinPreview');
+            const video = document.getElementById('pinPreviewVideo');
             const label = document.getElementById('pinDropLabel');
-            if (!drop || !img || !label) return;
+            if (!drop || !img || !video || !label) return;
             if (drop._url) { URL.revokeObjectURL(drop._url); drop._url = null; }
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
             if (!file) {
-                drop.classList.remove('has-image');
+                drop.classList.remove('has-image', 'is-video');
+                img.hidden = true;
                 img.removeAttribute('src');
+                video.hidden = true;
                 label.innerHTML = PIN_EMPTY_LABEL;
                 return;
             }
             drop._url = URL.createObjectURL(file);
-            img.src = drop._url;
+            const isVideo = /^video\//.test(file.type);
+            img.hidden = isVideo;
+            video.hidden = !isVideo;
+            if (isVideo) {
+                img.removeAttribute('src');
+                video.src = drop._url;
+                video.play().catch(() => {});
+            } else {
+                img.src = drop._url;
+            }
             drop.classList.add('has-image');
+            drop.classList.toggle('is-video', isVideo);
             label.textContent = `${file.name} · tap to replace`;
         }
 
@@ -7204,8 +7374,14 @@
 
         function acceptPinFile(file) {
             if (!file) return;
-            if (!/^image\//.test(file.type)) { pinError('That is not a photograph.'); return; }
-            if (file.size > MAX_INPUT_BYTES) { pinError('That file is too big. Keep it under 25MB.'); return; }
+            const isVideo = /^video\//.test(file.type);
+            if (!isVideo && !/^image\//.test(file.type)) {
+                pinError('That is not a photograph or a clip.'); return;
+            }
+            const limit = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+            if (file.size > limit) {
+                pinError(`That file is too big. Keep it under ${isVideo ? '80MB' : '25MB'}.`); return;
+            }
             pinDraftFile = file;
             pinError('');
             showPinPreview(file);
@@ -7229,9 +7405,10 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-hourglass-half" aria-hidden="true"></i> Developing…';
             try {
-                const dev = await developPrint(pinDraftFile);
+                const dev = await developMedia(pinDraftFile);
                 const rec = {
                     id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                    kind: dev.kind,
                     cap, stamp,
                     tags: [...pinDraftTags],
                     added: Date.now(),
@@ -8534,8 +8711,25 @@ ${body}
             const m = wallOrder[pos];
             if (!m) return;
             const img = document.getElementById('lightboxImg');
-            img.src = fullSrc(m);
+            const video = document.getElementById('lightboxVideo');
+            const isVideo = m.kind === 'video';
             img.alt = m.cap;
+            if (isVideo) {
+                img.hidden = true;
+                img.removeAttribute('src');
+                video.pause();
+                video.hidden = false;
+                video.poster = thumbSrc(m);
+                video.src = fullSrc(m);
+            } else {
+                video.pause();
+                video.hidden = true;
+                video.removeAttribute('src');
+                video.removeAttribute('poster');
+                try { video.load(); } catch (e) {}
+                img.hidden = false;
+                img.src = fullSrc(m);
+            }
             document.getElementById('lightboxCap').textContent = m.cap;
             document.getElementById('lightboxMeta').textContent =
                 m.dream ? `${m.stamp} · filed ahead of the day` : m.stamp;
@@ -8570,6 +8764,8 @@ ${body}
         }
 
         function closeLightbox() {
+            const video = document.getElementById('lightboxVideo');
+            if (video) video.pause();
             document.getElementById('lightbox').classList.remove('open');
             document.body.style.overflow = '';
         }
@@ -8587,6 +8783,8 @@ ${body}
         function initLightboxKeys() {
             document.addEventListener('keydown', (e) => {
                 if (!document.getElementById('lightbox').classList.contains('open')) return;
+                // Let the clip's own controls keep the arrow keys and spacebar.
+                if (e.target.closest && e.target.closest('video, audio, input, textarea, select')) return;
                 if (e.key === 'Escape') closeLightbox();
                 if (e.key === 'ArrowRight') stepLightbox(1);
                 if (e.key === 'ArrowLeft') stepLightbox(-1);
@@ -8595,7 +8793,9 @@ ${body}
             // Swipe between photos on touch
             const box = document.getElementById('lightbox');
             let x0 = null;
-            box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchstart', e => {
+                x0 = e.target.closest && e.target.closest('video, audio') ? null : e.touches[0].clientX;
+            }, { passive: true });
             box.addEventListener('touchend', e => {
                 if (x0 === null) return;
                 const dx = e.changedTouches[0].clientX - x0;
